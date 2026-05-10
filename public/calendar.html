@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendar — HijriToday</title>
+  <meta name="description" content="Interactive Hijri / Gregorian calendar with month and year navigation. View Islamic dates alongside Gregorian." />
+  <meta name="keywords" content="hijri calendar, islamic calendar 2026, hijri dates, gregorian hijri converter, muslim calendar" />
+  <link rel="canonical" href="https://hijritoday.org/calendar" />
+
+  <meta property="og:title" content="Calendar — HijriToday" />
+  <meta property="og:description" content="Interactive Hijri / Gregorian calendar with month and year navigation." />
+  <meta property="og:url" content="https://hijritoday.org/calendar" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HijriToday" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://hijritoday.org/og-image.png" />
+  <meta name="twitter:image" content="https://hijritoday.org/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Calendar — HijriToday" />
+  <meta name="twitter:description" content="Interactive Hijri / Gregorian calendar with month and year navigation." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Hijri Calendar",
+    "url": "https://hijritoday.org/calendar",
+    "description": "Interactive Hijri / Gregorian calendar with month and year navigation."
+  }
+  </script>
+  <meta name="theme-color" content="#10b981" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/styles.css?v=4" />
+</head>
+<body class="min-h-screen bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+
+  <!-- Skip to Content -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] btn-primary">
+    Skip to content
+  </a>
+
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       NAVBAR
+       ═══════════════════════════════════════════════════════════════ -->
+  <nav class="sticky top-0 z-50 glass border-b border-slate-200/50 dark:border-slate-700/50" role="navigation" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="/" class="flex items-center gap-2.5 no-underline" aria-label="HijriToday Home">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-islamic-500 to-islamic-700 flex items-center justify-center shadow-sm">
+            <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 3Z" /></svg>
+          </div>
+          <span class="flex text-lg font-bold text-slate-900 dark:text-white"><span data-i18n="meta.og_title">HijriToday</span><span class="text-islamic-600">.org</span></span>
+        </a>
+        <div class="hidden md:flex items-center gap-1">
+          <a href="/" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-islamic-600 dark:text-slate-300 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-i18n="nav.home">Home</a>
+          <a href="/calendar.html" class="px-3 py-2 text-sm font-medium text-islamic-600 dark:text-islamic-400 bg-islamic-50 dark:bg-islamic-950/50 rounded-lg" data-i18n="nav.calendar">Calendar</a>
+          <a href="/events.html" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-islamic-600 dark:text-slate-300 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-i18n="nav.holidays">Holidays</a>
+<a href="/figures.html" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-islamic-600 dark:text-slate-300 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-i18n="nav.figures">Figures</a>
+          <a href="/converter.html" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-islamic-600 dark:text-slate-300 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-i18n="nav.converter">Converter</a>
+          <a href="/widget.html" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-islamic-600 dark:text-slate-300 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-i18n="nav.widget">Widget</a>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="/search.html" class="p-2 text-slate-500 hover:text-islamic-600 dark:text-slate-400 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" aria-label="Search">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
+          </a>
+          <div class="relative" id="language-switcher">
+            <button type="button" class="p-2 text-slate-500 hover:text-islamic-600 dark:text-slate-400 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" aria-label="Switch language" aria-expanded="false" aria-haspopup="true" data-dropdown-toggle="lang-dropdown">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5a17.92 17.92 0 0 1-8.716-2.247m0 0A8.966 8.966 0 0 1 3 12c0-1.264.26-2.467.732-3.558" /></svg>
+            </button>
+            <div id="lang-dropdown" class="absolute right-0 top-full mt-2 w-44 bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 py-1.5 hidden animate-scale-in z-50">
+              <a href="/en/calendar" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors"><span class="font-medium">EN</span><span>English</span></a>
+              <a href="/ar/calendar" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors font-arabic"><span class="font-medium">AR</span><span>العربية</span></a>
+              <a href="/ur/calendar" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors font-urdu"><span class="font-medium">UR</span><span>اردو</span></a>
+              <a href="/ms/calendar" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors"><span class="font-medium">MS</span><span>Bahasa Melayu</span></a>
+              <a href="/fr/calendar" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors"><span class="font-medium">FR</span><span>Français</span></a>
+              <a href="/tr/calendar" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors"><span class="font-medium">TR</span><span>Türkçe</span></a>
+            </div>
+          </div>
+          <button type="button" id="dark-mode-toggle" class="p-2 text-slate-500 hover:text-islamic-600 dark:text-slate-400 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" aria-label="Toggle dark mode">
+            <svg class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /></svg>
+            <svg class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /></svg>
+          </button>
+          <button type="button" id="mobile-menu-toggle" class="md:hidden p-2 text-slate-500 hover:text-islamic-600 dark:text-slate-400 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" aria-label="Open menu" aria-expanded="false">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="mobile-menu" class="md:hidden hidden border-t border-slate-200/50 dark:border-slate-700/50 bg-white dark:bg-slate-900 animate-slide-down">
+      <div class="px-4 py-3 space-y-1">
+        <a href="/" class="block px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-islamic-600 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-i18n="nav.home">Home</a>
+        <a href="/calendar.html" class="block px-3 py-2.5 text-sm font-medium text-islamic-600 dark:text-islamic-400 bg-islamic-50 dark:bg-islamic-950/50 rounded-lg" data-i18n="nav.calendar">Calendar</a>
+        <a href="/events.html" class="block px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-islamic-600 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-i18n="nav.holidays">Holidays</a>
+<a href="/figures.html" class="block px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-islamic-600 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-i18n="nav.figures">Figures</a>
+        <a href="/converter.html" class="block px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-islamic-600 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-i18n="nav.converter">Converter</a>
+        <a href="/widget.html" class="block px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-islamic-600 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-i18n="nav.widget">Widget</a>
+        <a href="/search.html" class="block px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-islamic-600 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-i18n="nav.search">Search</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       MAIN CONTENT
+       ═══════════════════════════════════════════════════════════════ -->
+  <main id="main-content">
+
+    <!-- Page Header -->
+    <section class="hero-gradient islamic-pattern relative overflow-hidden">
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="max-w-2xl">
+          <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-3" data-i18n="nav.calendar">Calendar</h1>
+          <p class="text-lg text-slate-600 dark:text-slate-300">Browse the Hijri calendar month by month — with holidays, events, and Gregorian equivalents.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Calendar Header ── -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+        <!-- Month/Year Navigation -->
+        <div class="flex items-center gap-3">
+          <button type="button" id="prev-month" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-islamic-50 dark:hover:bg-islamic-950/50 hover:border-islamic-300 dark:hover:border-islamic-700 transition-colors" aria-label="Previous month">
+            <svg class="w-5 h-5 rtl:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" /></svg>
+          </button>
+          <div class="text-center min-w-0 flex-1">
+            <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white" id="calendar-month-title">Ramadan 1447 AH</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400" id="calendar-gregorian-subtitle">March - April 2026</p>
+          </div>
+          <button type="button" id="next-month" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-islamic-50 dark:hover:bg-islamic-950/50 hover:border-islamic-300 dark:hover:border-islamic-700 transition-colors" aria-label="Next month">
+            <svg class="w-5 h-5 rtl:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" /></svg>
+          </button>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex items-center gap-2">
+          <!-- Go to Today -->
+          <button type="button" id="go-to-today" class="btn-secondary text-sm" data-i18n="calendar.go_to_today">Go to Today</button>
+
+          <!-- Hijri Date Adjustment -->
+          <div id="hijri-adjust-control" class="flex items-center"></div>
+
+          <!-- Calendar Mode Toggle -->
+          <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-1">
+            <button type="button" id="mode-hijri" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-slate-700 text-islamic-600 dark:text-islamic-400 shadow-sm transition-all" data-i18n="converter.hijri">Hijri</button>
+            <button type="button" id="mode-gregorian" class="px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-all" data-i18n="converter.gregorian">Gregorian</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Calendar Grid ── -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <div class="card p-1.5 sm:p-4 overflow-hidden">
+        <!-- Day Names Header -->
+        <div class="calendar-header" role="row">
+          <div class="day-name" role="columnheader">Sun</div>
+          <div class="day-name" role="columnheader">Mon</div>
+          <div class="day-name" role="columnheader">Tue</div>
+          <div class="day-name" role="columnheader">Wed</div>
+          <div class="day-name" role="columnheader">Thu</div>
+          <div class="day-name" role="columnheader">Fri</div>
+          <div class="day-name" role="columnheader">Sat</div>
+        </div>
+
+        <!-- Calendar Days Grid -->
+        <div class="calendar-grid" id="calendar-grid" role="grid" aria-label="Calendar days">
+          <!-- Week 1 - Previous month days -->
+          <div class="day-cell other-month" role="gridcell" tabindex="0" data-date="2026-02-25">
+            <span class="text-xs text-slate-400 dark:text-slate-500">25</span>
+            <span class="text-sm font-medium">5</span>
+          </div>
+          <div class="day-cell other-month" role="gridcell" tabindex="0" data-date="2026-02-26">
+            <span class="text-xs text-slate-400 dark:text-slate-500">26</span>
+            <span class="text-sm font-medium">6</span>
+          </div>
+          <div class="day-cell other-month" role="gridcell" tabindex="0" data-date="2026-02-27">
+            <span class="text-xs text-slate-400 dark:text-slate-500">27</span>
+            <span class="text-sm font-medium">7</span>
+          </div>
+          <div class="day-cell other-month" role="gridcell" tabindex="0" data-date="2026-02-28">
+            <span class="text-xs text-slate-400 dark:text-slate-500">28</span>
+            <span class="text-sm font-medium">8</span>
+          </div>
+          <div class="day-cell other-month" role="gridcell" tabindex="0" data-date="2026-03-01">
+            <span class="text-xs text-slate-400 dark:text-slate-500">1</span>
+            <span class="text-sm font-medium">9</span>
+          </div>
+          <div class="day-cell other-month" role="gridcell" tabindex="0" data-date="2026-03-02">
+            <span class="text-xs text-slate-400 dark:text-slate-500">2</span>
+            <span class="text-sm font-medium">10</span>
+          </div>
+          <div class="day-cell other-month" role="gridcell" tabindex="0" data-date="2026-03-03">
+            <span class="text-xs text-slate-400 dark:text-slate-500">3</span>
+            <span class="text-sm font-medium">11</span>
+          </div>
+
+          <!-- Week 2 -->
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-04">
+            <span class="text-xs text-slate-400 dark:text-slate-500">4</span>
+            <span class="text-sm font-medium">12</span>
+          </div>
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-05">
+            <span class="text-xs text-slate-400 dark:text-slate-500">5</span>
+            <span class="text-sm font-medium">13</span>
+          </div>
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-06">
+            <span class="text-xs text-slate-400 dark:text-slate-500">6</span>
+            <span class="text-sm font-medium">14</span>
+          </div>
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-07">
+            <span class="text-xs text-slate-400 dark:text-slate-500">7</span>
+            <span class="text-sm font-medium">15</span>
+          </div>
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-08">
+            <span class="text-xs text-slate-400 dark:text-slate-500">8</span>
+            <span class="text-sm font-medium">16</span>
+          </div>
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-09">
+            <span class="text-xs text-slate-400 dark:text-slate-500">9</span>
+            <span class="text-sm font-medium">17</span>
+          </div>
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-10">
+            <span class="text-xs text-slate-400 dark:text-slate-500">10</span>
+            <span class="text-sm font-medium">18</span>
+          </div>
+
+          <!-- Week 3 -->
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-11">
+            <span class="text-xs text-slate-400 dark:text-slate-500">11</span>
+            <span class="text-sm font-medium">19</span>
+          </div>
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-12">
+            <span class="text-xs text-slate-400 dark:text-slate-500">12</span>
+            <span class="text-sm font-medium">20</span>
+          </div>
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-13">
+            <span class="text-xs text-slate-400 dark:text-slate-500">13</span>
+            <span class="text-sm font-medium">21</span>
+          </div>
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-14">
+            <span class="text-xs text-slate-400 dark:text-slate-500">14</span>
+            <span class="text-sm font-medium">22</span>
+          </div>
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-15">
+            <span class="text-xs text-slate-400 dark:text-slate-500">15</span>
+            <span class="text-sm font-medium">23</span>
+          </div>
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-16">
+            <span class="text-xs text-slate-400 dark:text-slate-500">16</span>
+            <span class="text-sm font-medium">24</span>
+          </div>
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-17">
+            <span class="text-xs text-slate-400 dark:text-slate-500">17</span>
+            <span class="text-sm font-medium">25</span>
+          </div>
+
+          <!-- Week 4 -->
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-18">
+            <span class="text-xs text-slate-400 dark:text-slate-500">18</span>
+            <span class="text-sm font-medium">26</span>
+          </div>
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-19">
+            <span class="text-xs text-slate-400 dark:text-slate-500">19</span>
+            <span class="text-sm font-medium">27</span>
+          </div>
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-20">
+            <span class="text-xs text-slate-400 dark:text-slate-500">20</span>
+            <span class="text-sm font-medium">28</span>
+          </div>
+          <div class="day-cell today" role="gridcell" tabindex="0" aria-current="date" data-date="2026-03-21">
+            <span class="text-xs opacity-80">21</span>
+            <span class="text-sm font-bold">29</span>
+          </div>
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-22">
+            <span class="text-xs text-slate-400 dark:text-slate-500">22</span>
+            <span class="text-sm font-medium">30</span>
+          </div>
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-23">
+            <span class="text-xs text-slate-400 dark:text-slate-500">23</span>
+            <span class="text-sm font-medium">1</span>
+            <div class="holiday-dot"></div>
+          </div>
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-24">
+            <span class="text-xs text-slate-400 dark:text-slate-500">24</span>
+            <span class="text-sm font-medium">2</span>
+          </div>
+
+          <!-- Week 5 -->
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-25">
+            <span class="text-xs text-slate-400 dark:text-slate-500">25</span>
+            <span class="text-sm font-medium">3</span>
+          </div>
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-26">
+            <span class="text-xs text-slate-400 dark:text-slate-500">26</span>
+            <span class="text-sm font-medium">4</span>
+          </div>
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-27">
+            <span class="text-xs text-slate-400 dark:text-slate-500">27</span>
+            <span class="text-sm font-medium">5</span>
+          </div>
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-28">
+            <span class="text-xs text-slate-400 dark:text-slate-500">28</span>
+            <span class="text-sm font-medium">6</span>
+          </div>
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-29">
+            <span class="text-xs text-slate-400 dark:text-slate-500">29</span>
+            <span class="text-sm font-medium">7</span>
+          </div>
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-30">
+            <span class="text-xs text-slate-400 dark:text-slate-500">30</span>
+            <span class="text-sm font-medium">8</span>
+          </div>
+          <div class="day-cell" role="gridcell" tabindex="0" data-date="2026-03-31">
+            <span class="text-xs text-slate-400 dark:text-slate-500">31</span>
+            <span class="text-sm font-medium">9</span>
+          </div>
+
+          <!-- Week 6 - Next month days -->
+          <div class="day-cell other-month" role="gridcell" tabindex="0" data-date="2026-04-01">
+            <span class="text-xs text-slate-400 dark:text-slate-500">1</span>
+            <span class="text-sm font-medium">10</span>
+          </div>
+          <div class="day-cell other-month" role="gridcell" tabindex="0" data-date="2026-04-02">
+            <span class="text-xs text-slate-400 dark:text-slate-500">2</span>
+            <span class="text-sm font-medium">11</span>
+          </div>
+          <div class="day-cell other-month" role="gridcell" tabindex="0" data-date="2026-04-03">
+            <span class="text-xs text-slate-400 dark:text-slate-500">3</span>
+            <span class="text-sm font-medium">12</span>
+          </div>
+          <div class="day-cell other-month" role="gridcell" tabindex="0" data-date="2026-04-04">
+            <span class="text-xs text-slate-400 dark:text-slate-500">4</span>
+            <span class="text-sm font-medium">13</span>
+          </div>
+          <div class="day-cell other-month" role="gridcell" tabindex="0" data-date="2026-04-05">
+            <span class="text-xs text-slate-400 dark:text-slate-500">5</span>
+            <span class="text-sm font-medium">14</span>
+          </div>
+          <div class="day-cell other-month" role="gridcell" tabindex="0" data-date="2026-04-06">
+            <span class="text-xs text-slate-400 dark:text-slate-500">6</span>
+            <span class="text-sm font-medium">15</span>
+          </div>
+          <div class="day-cell other-month" role="gridcell" tabindex="0" data-date="2026-04-07">
+            <span class="text-xs text-slate-400 dark:text-slate-500">7</span>
+            <span class="text-sm font-medium">16</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="calendar-legend flex items-center gap-4 sm:gap-6 flex-wrap mt-4 px-2">
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 rounded-full bg-gradient-to-br from-islamic-500 to-islamic-600"></div>
+          <span class="text-xs text-slate-500 dark:text-slate-400" data-i18n="calendar.today">Today</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-2 h-2 rounded-full bg-gold-400"></div>
+          <span class="text-xs text-slate-500 dark:text-slate-400" data-i18n="calendar.legend_holiday">Holiday</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 rounded border border-slate-300 dark:border-slate-600 opacity-40"></div>
+          <span class="text-xs text-slate-500 dark:text-slate-400" data-i18n="calendar.legend_other">Other month</span>
+        </div>
+      </div>
+
+      <!-- Mobile swipe hint -->
+      <p class="text-center text-xs text-slate-400 dark:text-slate-500 mt-4 sm:hidden">
+        Swipe left or right to navigate months
+      </p>
+    </section>
+
+    <!-- ── Date Detail Drawer (Placeholder) ── -->
+    <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+    <aside class="drawer" id="date-drawer" role="dialog" aria-label="Date details" aria-hidden="true">
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white" id="drawer-title">Date Details</h2>
+          <button type="button" id="drawer-close" class="p-2 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Close drawer">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <div id="drawer-content">
+          <!-- Populated by JS -->
+          <div class="space-y-4">
+            <div class="skeleton h-8 w-3/4 rounded-lg"></div>
+            <div class="skeleton h-6 w-1/2 rounded-lg"></div>
+            <div class="skeleton h-24 w-full rounded-lg"></div>
+            <div class="skeleton h-16 w-full rounded-lg"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════════════════════ -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950" role="contentinfo">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <p class="text-sm text-center text-slate-500 dark:text-slate-400 mb-4">
+        <span data-i18n="footer.feedback">Feedback & Suggestions</span>:
+        <a href="mailto:contact@hijritoday.org" class="text-islamic-600 dark:text-islamic-400 hover:underline">contact@hijritoday.org</a>
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-3 text-center">
+        <p class="text-xs text-slate-400 dark:text-slate-500">&copy; 2026 HijriToday</p>
+        <p class="hidden sm:inline text-xs text-slate-300 dark:text-slate-600">&middot;</p>
+        <a href="/about.html" class="text-xs text-islamic-600 dark:text-islamic-400 hover:underline">About Us</a>
+        <p class="hidden sm:inline text-xs text-slate-300 dark:text-slate-600">&middot;</p>
+        <a href="/terms.html" class="text-xs text-islamic-600 dark:text-islamic-400 hover:underline">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/assets/js/app.js?v=4" defer></script>
+</body>
+</html>
+
+

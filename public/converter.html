@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Date Converter — HijriToday</title>
+  <meta name="description" content="Convert between Hijri (Islamic) and Gregorian calendar dates instantly." />
+  <meta name="keywords" content="hijri converter, gregorian to hijri, islamic date converter, hijri date today" />
+  <link rel="canonical" href="https://hijritoday.org/converter" />
+
+  <meta property="og:title" content="Date Converter — HijriToday" />
+  <meta property="og:description" content="Convert between Hijri (Islamic) and Gregorian calendar dates instantly." />
+  <meta property="og:url" content="https://hijritoday.org/converter" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HijriToday" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://hijritoday.org/og-image.png" />
+  <meta name="twitter:image" content="https://hijritoday.org/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Date Converter — HijriToday" />
+  <meta name="twitter:description" content="Convert between Hijri (Islamic) and Gregorian calendar dates instantly." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Hijri Date Converter",
+    "url": "https://hijritoday.org/converter",
+    "description": "Convert between Hijri (Islamic) and Gregorian calendar dates instantly."
+  }
+  </script>
+  <meta name="theme-color" content="#10b981" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/styles.css?v=4" />
+</head>
+<body class="min-h-screen bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+
+  <!-- Skip to Content -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] btn-primary">
+    Skip to content
+  </a>
+
+
+
+  <!-- NAVBAR -->
+  <nav class="sticky top-0 z-50 glass border-b border-slate-200/50 dark:border-slate-700/50" role="navigation" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="/" class="flex items-center gap-2.5 no-underline" aria-label="HijriToday Home">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-islamic-500 to-islamic-700 flex items-center justify-center shadow-sm"><svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 3Z" /></svg></div>
+          <span class="flex text-lg font-bold text-slate-900 dark:text-white"><span data-i18n="meta.og_title">HijriToday</span><span class="text-islamic-600">.org</span></span>
+        </a>
+        <div class="hidden md:flex items-center gap-1">
+          <a href="/" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-islamic-600 dark:text-slate-300 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-i18n="nav.home">Home</a>
+          <a href="/calendar.html" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-islamic-600 dark:text-slate-300 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-i18n="nav.calendar">Calendar</a>
+          <a href="/events.html" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-islamic-600 dark:text-slate-300 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-i18n="nav.holidays">Holidays</a>
+<a href="/figures.html" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-islamic-600 dark:text-slate-300 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-i18n="nav.figures">Figures</a>
+          <a href="/converter.html" class="px-3 py-2 text-sm font-medium text-islamic-600 dark:text-islamic-400 bg-islamic-50 dark:bg-islamic-950/50 rounded-lg" data-i18n="nav.converter">Converter</a>
+          <a href="/widget.html" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-islamic-600 dark:text-slate-300 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-i18n="nav.widget">Widget</a>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="/search.html" class="p-2 text-slate-500 hover:text-islamic-600 dark:text-slate-400 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" aria-label="Search"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg></a>
+          <div class="relative" id="language-switcher">
+            <button type="button" class="p-2 text-slate-500 hover:text-islamic-600 dark:text-slate-400 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" aria-label="Switch language" aria-expanded="false" aria-haspopup="true" data-dropdown-toggle="lang-dropdown"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5a17.92 17.92 0 0 1-8.716-2.247m0 0A8.966 8.966 0 0 1 3 12c0-1.264.26-2.467.732-3.558" /></svg></button>
+            <div id="lang-dropdown" class="absolute right-0 top-full mt-2 w-44 bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 py-1.5 hidden animate-scale-in z-50">
+              <a href="/en/converter" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-lang="en"><span class="font-medium">EN</span><span>English</span></a>
+              <a href="/ar/converter" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors font-arabic" data-lang="ar"><span class="font-medium">AR</span><span>العربية</span></a>
+              <a href="/ur/converter" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors font-urdu" data-lang="ur"><span class="font-medium">UR</span><span>اردو</span></a>
+              <a href="/ms/converter" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-lang="ms"><span class="font-medium">MS</span><span>Bahasa Melayu</span></a>
+              <a href="/fr/converter" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-lang="fr"><span class="font-medium">FR</span><span>Français</span></a>
+              <a href="/tr/converter" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-lang="tr"><span class="font-medium">TR</span><span>Türkçe</span></a>
+            </div>
+          </div>
+          <button type="button" id="dark-mode-toggle" class="p-2 text-slate-500 hover:text-islamic-600 dark:text-slate-400 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" aria-label="Toggle dark mode">
+            <svg class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /></svg>
+            <svg class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /></svg>
+          </button>
+          <button type="button" id="mobile-menu-toggle" class="md:hidden p-2 text-slate-500 hover:text-islamic-600 dark:text-slate-400 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" aria-label="Open menu" aria-expanded="false"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg></button>
+        </div>
+      </div>
+    </div>
+    <div id="mobile-menu" class="md:hidden hidden border-t border-slate-200/50 dark:border-slate-700/50 bg-white dark:bg-slate-900 animate-slide-down">
+      <div class="px-4 py-3 space-y-1">
+        <a href="/" class="block px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-islamic-600 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-i18n="nav.home">Home</a>
+        <a href="/calendar.html" class="block px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-islamic-600 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-i18n="nav.calendar">Calendar</a>
+        <a href="/events.html" class="block px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-islamic-600 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-i18n="nav.holidays">Holidays</a>
+<a href="/figures.html" class="block px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-islamic-600 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-i18n="nav.figures">Figures</a>
+        <a href="/converter.html" class="block px-3 py-2.5 text-sm font-medium text-islamic-600 dark:text-islamic-400 bg-islamic-50 dark:bg-islamic-950/50 rounded-lg" data-i18n="nav.converter">Converter</a>
+        <a href="/widget.html" class="block px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-islamic-600 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-i18n="nav.widget">Widget</a>
+        <a href="/search.html" class="block px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-islamic-600 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-i18n="nav.search">Search</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+
+    <!-- Page Header -->
+    <section class="hero-gradient islamic-pattern relative overflow-hidden">
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="max-w-2xl">
+          <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-3" data-i18n="converter.title">Date Converter</h1>
+          <p class="text-lg text-slate-600 dark:text-slate-300" data-i18n="converter.subtitle">Convert between Hijri and Gregorian dates instantly</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Converter -->
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+      <!-- Inline validation error banner (populated by app.js). -->
+      <div id="converter-error" role="alert" aria-live="polite"
+           class="hidden mb-4 rounded-xl border border-red-200 bg-red-50 text-red-800 dark:border-red-800/60 dark:bg-red-950/40 dark:text-red-200 px-4 py-3 text-sm"></div>
+
+      <!-- Algorithm disclaimer -->
+      <p class="mb-6 text-xs text-slate-500 dark:text-slate-400"
+         data-i18n="converter.algorithm_note">
+        Conversions use the Umm al-Qura (KACST) calendar by default. Switch to Kuwaiti tabular via the <span class="font-semibold">Algorithm</span> toggle in the navbar. Results may differ by &plusmn;1 day between algorithms.
+      </p>
+
+      <div class="date-converter" id="date-converter">
+
+        <!-- Gregorian Panel -->
+        <div class="converter-panel">
+          <div class="flex items-center gap-2 mb-5">
+            <div class="w-8 h-8 rounded-lg bg-islamic-100 dark:bg-islamic-900/50 flex items-center justify-center">
+              <svg class="w-4 h-4 text-islamic-600 dark:text-islamic-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
+            </div>
+            <h2 class="text-base font-bold text-slate-900 dark:text-white" data-i18n="converter.gregorian">Gregorian</h2>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label for="greg-day" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5" data-i18n="converter.day">Day</label>
+              <input type="number" id="greg-day" class="input-field" min="1" max="31" value="21" placeholder="1-31" />
+            </div>
+            <div>
+              <label for="greg-month" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5" data-i18n="converter.month">Month</label>
+              <select id="greg-month" class="input-field">
+                <option value="1">January</option>
+                <option value="2">February</option>
+                <option value="3" selected>March</option>
+                <option value="4">April</option>
+                <option value="5">May</option>
+                <option value="6">June</option>
+                <option value="7">July</option>
+                <option value="8">August</option>
+                <option value="9">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+              </select>
+            </div>
+            <div>
+              <label for="greg-year" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5" data-i18n="converter.year">Year</label>
+              <input type="number" id="greg-year" class="input-field" min="1" max="3000" value="2026" placeholder="e.g. 2026" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Swap Arrow -->
+        <div class="converter-arrow">
+          <button type="button" id="swap-btn" class="p-3 rounded-full bg-islamic-50 dark:bg-islamic-950/50 text-islamic-600 dark:text-islamic-400 hover:bg-islamic-100 dark:hover:bg-islamic-900/50 transition-colors shadow-sm" aria-label="Convert" data-i18n="converter.convert">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" /></svg>
+          </button>
+        </div>
+
+        <!-- Hijri Panel -->
+        <div class="converter-panel">
+          <div class="flex items-center gap-2 mb-5">
+            <div class="w-8 h-8 rounded-lg bg-gold-100 dark:bg-gold-900/50 flex items-center justify-center">
+              <svg class="w-4 h-4 text-gold-600 dark:text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 3Z" /></svg>
+            </div>
+            <h2 class="text-base font-bold text-slate-900 dark:text-white" data-i18n="converter.hijri">Hijri</h2>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label for="hijri-day" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5" data-i18n="converter.day">Day</label>
+              <input type="number" id="hijri-day" class="input-field" min="1" max="30" value="12" placeholder="1-30" />
+            </div>
+            <div>
+              <label for="hijri-month" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5" data-i18n="converter.month">Month</label>
+              <select id="hijri-month" class="input-field">
+                <option value="1">Muharram</option>
+                <option value="2">Safar</option>
+                <option value="3">Rabi al-Awwal</option>
+                <option value="4">Rabi al-Thani</option>
+                <option value="5">Jumada al-Ula</option>
+                <option value="6">Jumada al-Thani</option>
+                <option value="7">Rajab</option>
+                <option value="8">Shaban</option>
+                <option value="9" selected>Ramadan</option>
+                <option value="10">Shawwal</option>
+                <option value="11">Dhul Qadah</option>
+                <option value="12">Dhul Hijjah</option>
+              </select>
+            </div>
+            <div>
+              <label for="hijri-year" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5" data-i18n="converter.year">Year</label>
+              <input type="number" id="hijri-year" class="input-field" min="1" max="2000" value="1447" placeholder="e.g. 1447" />
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Result Display -->
+      <div class="mt-8" id="conversion-result">
+        <div class="card-islamic text-center py-8 px-6">
+          <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-2" data-i18n="converter.result">Result</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-islamic-600 dark:text-islamic-400 mb-2" id="result-hijri">12 Ramadan 1447 AH</h2>
+          <p class="text-lg text-slate-600 dark:text-slate-300 mb-4" id="result-gregorian">Saturday, March 21, 2026</p>
+          <button type="button" id="copy-result-btn" class="btn-secondary text-sm inline-flex">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0 0 13.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 0 1-.75.75H9.75a.75.75 0 0 1-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 0 1 1.927-.184" /></svg>
+            <span data-i18n="converter.copy_result">Copy Result</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Common Conversions -->
+      <div class="mt-12">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-6" data-i18n="converter.common">Common Conversions</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="common-conversions">
+          <button type="button" class="card text-left hover:border-islamic-300 dark:hover:border-islamic-700 transition-colors" data-greg-year="2026" data-greg-month="1" data-greg-day="1">
+            <p class="text-sm font-semibold text-slate-900 dark:text-white">January 1, 2026</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">New Year's Day 2026</p>
+          </button>
+          <button type="button" class="card text-left hover:border-islamic-300 dark:hover:border-islamic-700 transition-colors" data-greg-year="2026" data-greg-month="12" data-greg-day="25">
+            <p class="text-sm font-semibold text-slate-900 dark:text-white">December 25, 2026</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Christmas Day 2026</p>
+          </button>
+          <button type="button" class="card text-left hover:border-islamic-300 dark:hover:border-islamic-700 transition-colors" data-hijri-year="1447" data-hijri-month="9" data-hijri-day="1">
+            <p class="text-sm font-semibold text-slate-900 dark:text-white">1 Ramadan 1447 AH</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Start of Ramadan</p>
+          </button>
+          <button type="button" class="card text-left hover:border-islamic-300 dark:hover:border-islamic-700 transition-colors" data-hijri-year="1447" data-hijri-month="10" data-hijri-day="1">
+            <p class="text-sm font-semibold text-slate-900 dark:text-white">1 Shawwal 1447 AH</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Eid al-Fitr</p>
+          </button>
+          <button type="button" class="card text-left hover:border-islamic-300 dark:hover:border-islamic-700 transition-colors" data-hijri-year="1447" data-hijri-month="12" data-hijri-day="10">
+            <p class="text-sm font-semibold text-slate-900 dark:text-white">10 Dhul Hijjah 1447 AH</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Eid al-Adha</p>
+          </button>
+          <button type="button" class="card text-left hover:border-islamic-300 dark:hover:border-islamic-700 transition-colors" data-hijri-year="1" data-hijri-month="1" data-hijri-day="1">
+            <p class="text-sm font-semibold text-slate-900 dark:text-white">1 Muharram 1 AH</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Islamic Epoch</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Disclaimer -->
+      <div class="mt-8 p-4 rounded-xl bg-gold-50 dark:bg-gold-900/20 border border-gold-200 dark:border-gold-800/50">
+        <div class="flex gap-3">
+          <svg class="w-5 h-5 text-gold-600 dark:text-gold-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" /></svg>
+          <div>
+            <p class="text-sm font-medium text-gold-800 dark:text-gold-200 mb-1" data-i18n="converter.note">Important Note</p>
+            <p class="text-sm text-gold-700 dark:text-gold-300" data-i18n="converter.note_text">This converter supports two calendar algorithms: Umm al-Qura (KACST, the official Saudi calendar) and Kuwaiti tabular. Use the Algorithm toggle in the top-right navbar to switch between them. Both are arithmetical calendars and may differ from actual lunar sighting by &plusmn;1 day. For religious observances, always confirm with your local moon-sighting authority.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════════════════════ -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950" role="contentinfo">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <p class="text-sm text-center text-slate-500 dark:text-slate-400 mb-4">
+        <span data-i18n="footer.feedback">Feedback & Suggestions</span>:
+        <a href="mailto:contact@hijritoday.org" class="text-islamic-600 dark:text-islamic-400 hover:underline">contact@hijritoday.org</a>
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-3 text-center">
+        <p class="text-xs text-slate-400 dark:text-slate-500">&copy; 2026 HijriToday</p>
+        <p class="hidden sm:inline text-xs text-slate-300 dark:text-slate-600">&middot;</p>
+        <a href="/about.html" class="text-xs text-islamic-600 dark:text-islamic-400 hover:underline">About Us</a>
+        <p class="hidden sm:inline text-xs text-slate-300 dark:text-slate-600">&middot;</p>
+        <a href="/terms.html" class="text-xs text-islamic-600 dark:text-islamic-400 hover:underline">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/assets/js/app.js?v=4" defer></script>
+</body>
+</html>
+
+

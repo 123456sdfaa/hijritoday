@@ -1,0 +1,56 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# HijriToday — Cloudflare Workers Configuration (v2.1, Free plan)
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# This deployment does NOT require any paid Cloudflare feature:
+#   - No Durable Objects
+#   - No D1
+#   - No R2
+#   - No Browser Rendering
+#   - No Queues
+#
+# Architecture:
+#   - Worker script:  src/api/worker.js
+#   - Static assets:  public/ (served via Workers Static Assets binding)
+#   - Dataset:        public/assets/data/hijritoday.sqlite  (canonical)
+#                     src/generated/db-index.js             (runtime copy)
+#   - PDFs:           public/pdf/HijriCalendar-<year>.pdf  (pre-rendered)
+#
+# Regenerate data + PDFs locally before each deploy:
+#   npm run build
+# ─────────────────────────────────────────────────────────────────────────────
+
+name = "hijritoday"
+main = "src/api/worker.js"
+compatibility_date = "2025-04-01"
+
+# ── Static assets (Free plan) ────────────────────────────────────────────────
+[assets]
+directory = "public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = true
+
+# ── Observability ────────────────────────────────────────────────────────────
+[observability]
+enabled = true
+
+# ── Environment: Production ──────────────────────────────────────────────────
+[env.production]
+name = "hijritoday"
+
+[env.production.assets]
+directory = "public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = true
+
+# ── Environment: Staging ─────────────────────────────────────────────────────
+[env.staging]
+name = "hijritoday-staging"
+
+[env.staging.assets]
+directory = "public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = true

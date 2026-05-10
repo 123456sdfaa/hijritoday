@@ -1,0 +1,1521 @@
+/* ============================================================
+   Ummah Calendar — Main Stylesheet
+   TailwindCSS v4 | Islamic Design System
+   ============================================================ */
+
+@import "tailwindcss";
+
+/* ── Enable class-based dark mode (Tailwind v4) ── */
+@variant dark (&:where(.dark, .dark *));
+
+/* ============================================================
+   1. THEME — Custom Design Tokens
+   ============================================================ */
+
+@theme {
+
+  /* ── Colors: Islamic Green (Emerald-based) ── */
+  --color-islamic-50:  #ecfdf5;
+  --color-islamic-100: #d1fae5;
+  --color-islamic-200: #a7f3d0;
+  --color-islamic-300: #6ee7b7;
+  --color-islamic-400: #34d399;
+  --color-islamic-500: #10b981;
+  --color-islamic-600: #059669;
+  --color-islamic-700: #047857;
+  --color-islamic-800: #065f46;
+  --color-islamic-900: #064e3b;
+  --color-islamic-950: #022c22;
+
+  /* ── Colors: Gold (Warm Amber) ── */
+  --color-gold-50:  #fffbeb;
+  --color-gold-100: #fef3c7;
+  --color-gold-200: #fde68a;
+  --color-gold-300: #fcd34d;
+  --color-gold-400: #fbbf24;
+  --color-gold-500: #f59e0b;
+  --color-gold-600: #d97706;
+  --color-gold-700: #b45309;
+  --color-gold-800: #92400e;
+  --color-gold-900: #78350f;
+  --color-gold-950: #451a03;
+
+  /* ── Colors: Midnight (Dark Navy for Dark Mode) ── */
+  --color-midnight-50:  #f0f1f8;
+  --color-midnight-100: #d8daf0;
+  --color-midnight-200: #b4b8e1;
+  --color-midnight-300: #8a90cc;
+  --color-midnight-400: #6269b5;
+  --color-midnight-500: #4a4f9a;
+  --color-midnight-600: #3b3f82;
+  --color-midnight-700: #31346a;
+  --color-midnight-800: #282a56;
+  --color-midnight-900: #1a1b3a;
+  --color-midnight-950: #0e0f22;
+
+  /* ── Font Families ── */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-arabic: 'Noto Sans Arabic', 'Noto Nastaliq Urdu', sans-serif;
+  --font-urdu: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', sans-serif;
+  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* ── Border Radius: Arch / Dome Shapes ── */
+  --radius-arch:    2rem;
+  --radius-arch-lg: 3rem;
+  --radius-arch-xl: 4rem;
+
+  /* ── Shadows ── */
+  --shadow-soft:       0 1px 2px 0 rgba(0, 0, 0, 0.04);
+  --shadow-card:       0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.08);
+  --shadow-gold-glow:  0 0 15px 0 rgba(251, 191, 36, 0.3);
+  --shadow-green-glow: 0 0 15px 0 rgba(16, 185, 129, 0.3);
+
+  /* ── Animations ── */
+  --animate-fade-in:    fadeIn    0.3s ease-in-out;
+  --animate-slide-up:   slideUp   0.3s ease-out;
+  --animate-slide-down: slideDown 0.3s ease-out;
+  --animate-scale-in:   scaleIn   0.2s ease-out;
+  --animate-shimmer:    shimmer   2s infinite linear;
+  --animate-pulse-soft: pulseSoft 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-spin-slow:  spin      8s linear infinite;
+
+  /* ── Keyframes ── */
+  @keyframes fadeIn {
+    0%   { opacity: 0; }
+    100% { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    0%   { transform: translateY(10px); opacity: 0; }
+    100% { transform: translateY(0);    opacity: 1; }
+  }
+
+  @keyframes slideDown {
+    0%   { transform: translateY(-10px); opacity: 0; }
+    100% { transform: translateY(0);     opacity: 1; }
+  }
+
+  @keyframes scaleIn {
+    0%   { transform: scale(0.95); opacity: 0; }
+    100% { transform: scale(1);    opacity: 1; }
+  }
+
+  @keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  @keyframes pulseSoft {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.7; }
+  }
+}
+
+/* ============================================================
+   1b. SITE CHROME — Header Styles
+   ============================================================ */
+
+@layer components {
+  /* Site header refinements (core chrome) */
+  .site-header {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .dark .site-header {
+    background: rgba(2, 6, 23, 0.7);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+  .site-title {
+    font-weight: 700;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+
+/* ============================================================
+   2. BASE LAYER STYLES
+   ============================================================ */
+
+@layer base {
+
+  /* ── Smooth Scrolling ── */
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    hanging-punctuation: first last;
+  }
+
+  /* ── Body Defaults ── */
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    background-color: #ffffff;
+    color: #0f172a;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    line-height: 1.6;
+  }
+
+  .dark body {
+    background-color: #0f172a;
+    color: #f1f5f9;
+  }
+
+  /* ── RTL Support ── */
+  [dir="rtl"] {
+    text-align: right;
+  }
+
+  [dir="rtl"] .text-left {
+    text-align: right;
+  }
+
+  [dir="rtl"] .text-right {
+    text-align: left;
+  }
+
+  [dir="rtl"] .ml-auto,
+  [dir="rtl"] .ms-auto {
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  [dir="rtl"] .mr-auto,
+  [dir="rtl"] .me-auto {
+    margin-right: 0;
+    margin-left: auto;
+  }
+
+  /* ── Arabic Font Class ── */
+  .font-arabic {
+    font-family: var(--font-arabic);
+    line-height: 1.85;
+    letter-spacing: 0;
+  }
+
+  /* ── Urdu Font Class ── */
+  .font-urdu {
+    font-family: var(--font-urdu);
+    line-height: 2;
+    letter-spacing: 0;
+  }
+
+  /* ── Selection Color ── */
+  ::selection {
+    background-color: #a7f3d0;
+    color: #022c22;
+  }
+
+  .dark ::selection {
+    background-color: #065f46;
+    color: #d1fae5;
+  }
+
+  /* ── Scrollbar Styling ── */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #d1fae5;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #6ee7b7;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background-color: #065f46;
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background-color: #047857;
+  }
+
+  /* Firefox scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #d1fae5 transparent;
+  }
+
+  .dark * {
+    scrollbar-color: #065f46 transparent;
+  }
+
+  /* ── Focus Ring Styles ── */
+  :focus-visible {
+    outline: 2px solid #10b981;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .dark :focus-visible {
+    outline-color: #34d399;
+  }
+
+  /* ── Remove default focus for mouse users ── */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* ── Heading defaults ── */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  /* Improved H1 sizing for readability on larger screens */
+  h1 {
+    font-size: 1.75rem;
+  }
+  @media (min-width: 768px) {
+    h1 { font-size: 2.25rem; }
+  }
+
+  /* ── Link defaults ── */
+  a {
+    color: #059669;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  a:hover {
+    color: #047857;
+  }
+
+  .dark a {
+    color: #34d399;
+  }
+
+  .dark a:hover {
+    color: #6ee7b7;
+  }
+
+  /* ── Image defaults ── */
+  img, svg {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+
+/* ============================================================
+   3. COMPONENT STYLES
+   ============================================================ */
+
+@layer components {
+
+  /* ── Button: Primary ── */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    border-radius: 0.75rem;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 2px 0 rgba(5, 150, 105, 0.2);
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    box-shadow: 0 4px 12px 0 rgba(5, 150, 105, 0.3);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active {
+    background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+    box-shadow: 0 1px 2px 0 rgba(5, 150, 105, 0.2);
+    transform: translateY(0);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .dark .btn-primary {
+    background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+    color: #022c22;
+    box-shadow: 0 1px 2px 0 rgba(52, 211, 153, 0.2);
+  }
+
+  .dark .btn-primary:hover {
+    background: linear-gradient(135deg, #6ee7b7 0%, #34d399 100%);
+    box-shadow: 0 4px 12px 0 rgba(52, 211, 153, 0.3);
+  }
+
+  .dark .btn-primary:active {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  }
+
+  /* ── Button: Secondary (Outlined) ── */
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    border-radius: 0.75rem;
+    background: transparent;
+    color: #059669;
+    border: 1.5px solid #a7f3d0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .btn-secondary:hover {
+    background-color: #ecfdf5;
+    border-color: #6ee7b7;
+    color: #047857;
+  }
+
+  .btn-secondary:active {
+    background-color: #d1fae5;
+    border-color: #34d399;
+  }
+
+  .btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .dark .btn-secondary {
+    color: #34d399;
+    border-color: #065f46;
+  }
+
+  .dark .btn-secondary:hover {
+    background-color: rgba(6, 95, 70, 0.3);
+    border-color: #10b981;
+    color: #6ee7b7;
+  }
+
+  .dark .btn-secondary:active {
+    background-color: rgba(6, 95, 70, 0.5);
+  }
+
+  /* ── Button: Gold Accent ── */
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    border-radius: 0.75rem;
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: #451a03;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 2px 0 rgba(245, 158, 11, 0.2);
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .btn-gold:hover {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    box-shadow: 0 4px 12px 0 rgba(245, 158, 11, 0.3), 0 0 15px 0 rgba(251, 191, 36, 0.15);
+    transform: translateY(-1px);
+  }
+
+  .btn-gold:active {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    box-shadow: 0 1px 2px 0 rgba(245, 158, 11, 0.2);
+    transform: translateY(0);
+  }
+
+  .btn-gold:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .dark .btn-gold {
+    background: linear-gradient(135deg, #fcd34d 0%, #fbbf24 100%);
+    color: #451a03;
+  }
+
+  .dark .btn-gold:hover {
+    background: linear-gradient(135deg, #fde68a 0%, #fcd34d 100%);
+    box-shadow: 0 4px 12px 0 rgba(251, 191, 36, 0.3), 0 0 15px 0 rgba(251, 191, 36, 0.2);
+  }
+
+  /* ── Card ── */
+  .card {
+    background-color: #ffffff;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+    border: 1px solid #f1f5f9;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-card-hover), 0 8px 20px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+  }
+
+  .dark .card {
+    background-color: #1e293b;
+    border-color: #334155;
+  }
+
+  .dark .card:hover {
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 4px 10px -4px rgba(0, 0, 0, 0.2);
+  }
+
+  /* ── Card: Islamic ── */
+  .card-islamic {
+    background-color: #ffffff;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+    border: 1px solid #d1fae5;
+    border-top: 3px solid #10b981;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+
+  .card-islamic::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.06) 0%, transparent 70%);
+    border-radius: 0 1rem 0 0;
+    pointer-events: none;
+  }
+
+  .card-islamic:hover {
+    box-shadow: var(--shadow-card-hover), var(--shadow-green-glow);
+    transform: translateY(-2px);
+  }
+
+  .dark .card-islamic {
+    background-color: #1e293b;
+    border-color: #065f46;
+    border-top-color: #34d399;
+  }
+
+  .dark .card-islamic::before {
+    background: linear-gradient(135deg, rgba(52, 211, 153, 0.08) 0%, transparent 70%);
+  }
+
+  .dark .card-islamic:hover {
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 0 15px 0 rgba(52, 211, 153, 0.15);
+  }
+
+  /* ── Badge ── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1rem;
+    border-radius: 9999px;
+    background-color: #ecfdf5;
+    color: #047857;
+    white-space: nowrap;
+  }
+
+  .dark .badge {
+    background-color: rgba(6, 95, 70, 0.3);
+    color: #6ee7b7;
+  }
+
+  /* ── Badge: Gold ── */
+  .badge-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1rem;
+    border-radius: 9999px;
+    background-color: #fffbeb;
+    color: #92400e;
+    white-space: nowrap;
+  }
+
+  .dark .badge-gold {
+    background-color: rgba(146, 64, 14, 0.25);
+    color: #fcd34d;
+  }
+
+  /* ── Input Field ── */
+  .input-field {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: #0f172a;
+    background-color: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 0.75rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    outline: none;
+  }
+
+  .input-field::placeholder {
+    color: #94a3b8;
+  }
+
+  .input-field:hover {
+    border-color: #cbd5e1;
+  }
+
+  .input-field:focus {
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+  }
+
+  .input-field:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #f8fafc;
+  }
+
+  .dark .input-field {
+    color: #f1f5f9;
+    background-color: #1e293b;
+    border-color: #334155;
+  }
+
+  .dark .input-field::placeholder {
+    color: #64748b;
+  }
+
+  .dark .input-field:hover {
+    border-color: #475569;
+  }
+
+  .dark .input-field:focus {
+    border-color: #34d399;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.15);
+  }
+
+  .dark .input-field:disabled {
+    background-color: #0f172a;
+  }
+
+  /* ── Drawer (Slide-in Panel) ── */
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 50;
+    height: 100dvh;
+    width: 100%;
+    max-width: 26rem;
+    background-color: #ffffff;
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.12);
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+    overflow-y: auto;
+  }
+
+  .drawer.open {
+    transform: translateX(0);
+  }
+
+  [dir="rtl"] .drawer {
+    right: auto;
+    left: 0;
+    box-shadow: 8px 0 30px rgba(0, 0, 0, 0.12);
+    transform: translateX(-100%);
+  }
+
+  [dir="rtl"] .drawer.open {
+    transform: translateX(0);
+  }
+
+  .dark .drawer {
+    background-color: #1e293b;
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.4);
+  }
+
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background-color: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .drawer-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* ── Hero Gradient ── */
+.hero-gradient {
+    background: linear-gradient(
+      160deg,
+      #ecfdf5 0%,
+      #d1fae5 25%,
+      #a7f3d0 50%,
+      #d1fae5 75%,
+      #ecfdf5 100%
+    );
+    position: relative;
+  padding: 1.25rem; border-radius: 1rem; overflow: hidden; box-shadow: var(--shadow-soft);
+  }
+
+  .hero-gradient::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse at 30% 20%,
+      rgba(251, 191, 36, 0.08) 0%,
+      transparent 60%
+    );
+    pointer-events: none;
+  }
+
+  .dark .hero-gradient {
+    background: linear-gradient(
+      160deg,
+      #022c22 0%,
+      #064e3b 25%,
+      #065f46 50%,
+      #064e3b 75%,
+      #022c22 100%
+    );
+  }
+
+  .dark .hero-gradient::after {
+    background: radial-gradient(
+      ellipse at 30% 20%,
+      rgba(251, 191, 36, 0.05) 0%,
+      transparent 60%
+    );
+  }
+
+  /* ── Islamic Pattern (CSS-only geometric) ── */
+  .islamic-pattern {
+    background-color: #ffffff;
+    background-image:
+      linear-gradient(30deg, rgba(16, 185, 129, 0.03) 12%, transparent 12.5%, transparent 87%, rgba(16, 185, 129, 0.03) 87.5%),
+      linear-gradient(150deg, rgba(16, 185, 129, 0.03) 12%, transparent 12.5%, transparent 87%, rgba(16, 185, 129, 0.03) 87.5%),
+      linear-gradient(30deg, rgba(16, 185, 129, 0.03) 12%, transparent 12.5%, transparent 87%, rgba(16, 185, 129, 0.03) 87.5%),
+      linear-gradient(150deg, rgba(16, 185, 129, 0.03) 12%, transparent 12.5%, transparent 87%, rgba(16, 185, 129, 0.03) 87.5%),
+      linear-gradient(60deg, rgba(251, 191, 36, 0.02) 25%, transparent 25.5%, transparent 75%, rgba(251, 191, 36, 0.02) 75%),
+      linear-gradient(60deg, rgba(251, 191, 36, 0.02) 25%, transparent 25.5%, transparent 75%, rgba(251, 191, 36, 0.02) 75%);
+    background-size: 80px 140px;
+    background-position: 0 0, 0 0, 40px 70px, 40px 70px, 0 0, 40px 70px;
+  }
+
+  .dark .islamic-pattern {
+    background-color: #0f172a;
+    background-image:
+      linear-gradient(30deg, rgba(52, 211, 153, 0.04) 12%, transparent 12.5%, transparent 87%, rgba(52, 211, 153, 0.04) 87.5%),
+      linear-gradient(150deg, rgba(52, 211, 153, 0.04) 12%, transparent 12.5%, transparent 87%, rgba(52, 211, 153, 0.04) 87.5%),
+      linear-gradient(30deg, rgba(52, 211, 153, 0.04) 12%, transparent 12.5%, transparent 87%, rgba(52, 211, 153, 0.04) 87.5%),
+      linear-gradient(150deg, rgba(52, 211, 153, 0.04) 12%, transparent 12.5%, transparent 87%, rgba(52, 211, 153, 0.04) 87.5%),
+      linear-gradient(60deg, rgba(251, 191, 36, 0.03) 25%, transparent 25.5%, transparent 75%, rgba(251, 191, 36, 0.03) 75%),
+      linear-gradient(60deg, rgba(251, 191, 36, 0.03) 25%, transparent 25.5%, transparent 75%, rgba(251, 191, 36, 0.03) 75%);
+  }
+
+  /* ── Glassmorphism ── */
+  .glass {
+    background-color: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .dark .glass {
+    background-color: rgba(30, 41, 59, 0.7);
+    border-color: rgba(51, 65, 85, 0.4);
+  }
+
+  /* ── Skeleton Loading ── */
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background-color: #e2e8f0;
+    border-radius: 0.5rem;
+    color: transparent !important;
+  }
+
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.5) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite linear;
+  }
+
+  .dark .skeleton {
+    background-color: #334155;
+  }
+
+  .dark .skeleton::after {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.08) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+  }
+
+  /* ── Tooltip ── */
+  .tooltip {
+    position: relative;
+  }
+
+  .tooltip::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) scale(0.9);
+    padding: 0.375rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1rem;
+    color: #ffffff;
+    background-color: #0f172a;
+    border-radius: 0.5rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    z-index: 60;
+  }
+
+  .tooltip::after {
+    content: '';
+    position: absolute;
+    bottom: calc(100% + 2px);
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #0f172a;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+    z-index: 60;
+  }
+
+  .tooltip:hover::before {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+
+  .tooltip:hover::after {
+    opacity: 1;
+  }
+
+  .dark .tooltip::before {
+    background-color: #f1f5f9;
+    color: #0f172a;
+  }
+
+  .dark .tooltip::after {
+    border-top-color: #f1f5f9;
+  }
+
+  [dir="rtl"] .tooltip::before {
+    left: auto;
+    right: 50%;
+    transform: translateX(50%) scale(0.9);
+  }
+
+  [dir="rtl"] .tooltip:hover::before {
+    transform: translateX(50%) scale(1);
+  }
+
+  [dir="rtl"] .tooltip::after {
+    left: auto;
+    right: 50%;
+    transform: translateX(50%);
+  }
+}
+
+
+/* ============================================================
+   4. DARK MODE OVERRIDES
+   ============================================================ */
+
+@layer base {
+  .dark {
+    color-scheme: dark;
+  }
+
+  .dark body {
+    background-color: #0f172a;
+    color: #f1f5f9;
+  }
+
+  .dark h1,
+  .dark h2,
+  .dark h3,
+  .dark h4,
+  .dark h5,
+  .dark h6 {
+    color: #f8fafc;
+  }
+
+  .dark p {
+    color: #cbd5e1;
+  }
+
+  .dark hr {
+    border-color: #334155;
+  }
+
+  .dark blockquote {
+    border-color: #065f46;
+    color: #94a3b8;
+  }
+
+  .dark code {
+    background-color: #1e293b;
+    color: #e2e8f0;
+  }
+
+  .dark table {
+    border-color: #334155;
+  }
+
+  .dark th {
+    background-color: #1e293b;
+    color: #e2e8f0;
+  }
+
+  .dark td {
+    border-color: #334155;
+  }
+
+  .dark tr:hover td {
+    background-color: rgba(30, 41, 59, 0.5);
+  }
+}
+
+
+/* ============================================================
+   5. UTILITY CLASSES
+   ============================================================ */
+
+@layer utilities {
+
+  /* ── Text Balance ── */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* ── Entrance Animation ── */
+  .animate-in {
+    animation: fadeIn 0.3s ease-in-out, slideUp 0.3s ease-out;
+  }
+
+  /* ── Stagger Delays ── */
+  .stagger-1 { animation-delay: 0.05s; }
+  .stagger-2 { animation-delay: 0.1s;  }
+  .stagger-3 { animation-delay: 0.15s; }
+  .stagger-4 { animation-delay: 0.2s;  }
+  .stagger-5 { animation-delay: 0.25s; }
+  .stagger-6 { animation-delay: 0.3s;  }
+
+  /* ── Line Clamping ── */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ── Scrollbar Hide ── */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Scroll hint gradient for horizontal scroll areas */
+  .scroll-hint {
+    position: relative;
+  }
+  .scroll-hint::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 2rem;
+    background: linear-gradient(to left, var(--color-bg, #ffffff) 0%, transparent 100%);
+    pointer-events: none;
+    border-radius: 0 0.5rem 0.5rem 0;
+  }
+  .dark .scroll-hint::after {
+    --color-bg: #0f172a;
+  }
+  .scroll-hint.scrolled-end::after {
+    display: none;
+  }
+
+  /* Mobile card optimization */
+  @media (max-width: 374px) {
+    .card {
+      padding: 0.875rem;
+      border-radius: 0.75rem;
+    }
+    .card-islamic {
+      padding: 0.875rem;
+      border-radius: 0.75rem;
+    }
+  }
+
+  /* Event card badges stack on mobile */
+  @media (max-width: 479px) {
+    .card-islamic .flex.items-start.justify-between {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .card-islamic .flex.items-start.justify-between > div:first-child {
+      flex-wrap: wrap;
+    }
+  }
+
+  /* Calendar legend wraps on small screens */
+  @media (max-width: 374px) {
+    .calendar-legend {
+      flex-wrap: wrap;
+      gap: 0.5rem !important;
+    }
+  }
+
+  /* ── No Tap Highlight (Mobile) ── */
+  .no-tap-highlight {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+
+/* ============================================================
+   6. PAGE-SPECIFIC STYLES
+   ============================================================ */
+
+/* ── Calendar Grid ── */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.calendar-grid .day-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.25rem;
+  min-height: 4.5rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  position: relative;
+}
+
+  .calendar-grid .day-cell:hover {
+  background-color: #e6f5ea;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.calendar-grid .day-cell.today {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: var(--shadow-green-glow);
+}
+
+.calendar-grid .day-cell.selected {
+  background-color: #d1fae5;
+  border: 2px solid #10b981;
+}
+
+.calendar-grid .day-cell.other-month {
+  opacity: 0.35;
+}
+
+.calendar-grid .day-cell .holiday-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #fbbf24;
+  margin-top: 0.25rem;
+}
+
+.calendar-grid .day-cell.today .holiday-dot {
+  background-color: #fde68a;
+}
+
+.dark .calendar-grid .day-cell:hover {
+  background-color: rgba(6, 95, 70, 0.3);
+}
+
+.dark .calendar-grid .day-cell.today {
+  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+  color: #022c22;
+}
+
+.dark .calendar-grid .day-cell.selected {
+  background-color: rgba(6, 95, 70, 0.3);
+  border-color: #34d399;
+}
+
+/* Mobile calendar: smaller cells */
+@media (max-width: 374px) {
+  .calendar-grid .day-cell {
+    min-height: 3.25rem;
+    padding: 0.25rem 0.125rem;
+    border-radius: 0.5rem;
+  }
+  .calendar-grid .day-cell span:first-child {
+    font-size: 0.625rem;
+  }
+  .calendar-grid .day-cell span:last-of-type {
+    font-size: 0.75rem;
+  }
+  .calendar-header .day-name {
+    font-size: 0.625rem;
+    padding: 0.375rem 0;
+  }
+}
+
+/* ── Calendar Header (Day Names) ── */
+.calendar-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin-bottom: 0.25rem;
+}
+
+.calendar-header .day-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+}
+
+.dark .calendar-header .day-name {
+  color: #94a3b8;
+}
+
+/* ── Timeline ── */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, #10b981, #d1fae5);
+  border-radius: 1px;
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 1.5rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -1.625rem;
+  top: 0.375rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background-color: #10b981;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.timeline-item.gold-event::before {
+  background-color: #fbbf24;
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2);
+}
+
+[dir="rtl"] .timeline {
+  padding-left: 0;
+  padding-right: 2rem;
+}
+
+[dir="rtl"] .timeline::before {
+  left: auto;
+  right: 0.5rem;
+}
+
+[dir="rtl"] .timeline-item::before {
+  left: auto;
+  right: -1.625rem;
+}
+
+.dark .timeline::before {
+  background: linear-gradient(to bottom, #34d399, #065f46);
+}
+
+.dark .timeline-item::before {
+  background-color: #34d399;
+  border-color: #1e293b;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2);
+}
+
+.dark .timeline-item.gold-event::before {
+  background-color: #fcd34d;
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2);
+}
+
+/* ── Search Modal ── */
+.search-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 15vh;
+  animation: fadeIn 0.15s ease-in-out;
+}
+
+.search-modal {
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 1rem;
+  background-color: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  animation: slideDown 0.2s ease-out;
+}
+
+.search-modal .search-input {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  font-size: 1rem;
+  color: #0f172a;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #f1f5f9;
+  outline: none;
+}
+
+.search-modal .search-input::placeholder {
+  color: #94a3b8;
+}
+
+.search-modal .search-results {
+  max-height: 20rem;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+.search-modal .search-result-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+}
+
+.search-modal .search-result-item:hover {
+  background-color: #f8fafc;
+}
+
+.search-modal .search-result-item.active {
+  background-color: #ecfdf5;
+}
+
+.dark .search-modal {
+  background-color: #1e293b;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.dark .search-modal .search-input {
+  color: #f1f5f9;
+  border-bottom-color: #334155;
+}
+
+.dark .search-modal .search-input::placeholder {
+  color: #64748b;
+}
+
+.dark .search-modal .search-result-item:hover {
+  background-color: #0f172a;
+}
+
+.dark .search-modal .search-result-item.active {
+  background-color: rgba(6, 95, 70, 0.3);
+}
+
+/* ── Date Converter ── */
+.date-converter {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .date-converter {
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+  }
+}
+
+.date-converter .converter-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  color: #10b981;
+}
+
+.date-converter .converter-panel {
+  padding: 1.25rem;
+  background-color: #f8fafc;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+}
+
+.dark .date-converter .converter-panel {
+  background-color: #0f172a;
+  border-color: #334155;
+}
+
+.dark .date-converter .converter-arrow {
+  color: #34d399;
+}
+
+
+/* ============================================================
+   7. RESPONSIVE ADJUSTMENTS
+   ============================================================ */
+
+/* ── Mobile-first: base styles are mobile ── */
+
+/* Small phones (>= 360px) */
+@media (min-width: 360px) {
+  .calendar-grid .day-cell {
+    min-height: 4rem;
+    padding: 0.375rem 0.125rem;
+  }
+}
+
+/* Larger phones (>= 475px) */
+@media (min-width: 475px) {
+  .calendar-grid .day-cell {
+    min-height: 4.5rem;
+  }
+}
+
+/* Tablets (>= 640px) */
+@media (min-width: 640px) {
+  .calendar-grid .day-cell {
+    min-height: 5rem;
+    padding: 0.625rem 0.5rem;
+  }
+
+  .calendar-grid .day-cell .holiday-dot {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* Desktop (>= 1024px) */
+@media (min-width: 1024px) {
+  .calendar-grid .day-cell {
+    min-height: 5.5rem;
+    padding: 0.75rem;
+  }
+
+  .drawer {
+    max-width: 28rem;
+  }
+}
+
+/* Large desktop (>= 1280px) */
+@media (min-width: 1280px) {
+  .calendar-grid .day-cell {
+    min-height: 6rem;
+  }
+}
+
+
+/* ============================================================
+   8. PRINT STYLES
+   ============================================================ */
+
+@media print {
+
+  /* ── Reset ── */
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* ── Body ── */
+  body {
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+
+  /* ── Links: show URL ── */
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    font-weight: normal;
+  }
+
+  a[href^="#"]::after,
+  a[href^="javascript:"]::after {
+    content: "";
+  }
+
+  /* ── Headings ── */
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  /* ── Sections ── */
+  section {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* ── Calendar Grid ── */
+  .calendar-grid .day-cell {
+    border: 1px solid #e2e8f0 !important;
+    min-height: auto;
+    padding: 0.25rem;
+  }
+
+  .calendar-grid .day-cell.today {
+    border: 2px solid #10b981 !important;
+    font-weight: 700;
+  }
+
+  /* ── Hide non-printable elements ── */
+  .drawer,
+  .drawer-backdrop,
+  .search-modal-backdrop,
+  .skeleton,
+  .no-print,
+  nav,
+  footer,
+  button,
+  .btn-primary,
+  .btn-secondary,
+  .btn-gold {
+    display: none !important;
+  }
+
+  /* ── Timeline ── */
+  .timeline::before {
+    background: #10b981 !important;
+  }
+
+  .timeline-item::before {
+    background: #10b981 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* ── Margins ── */
+  @page {
+    margin: 2cm;
+  }
+}

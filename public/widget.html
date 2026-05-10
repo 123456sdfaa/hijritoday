@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Widgets — HijriToday</title>
+  <meta name="description" content="Free embeddable widgets for your website: Hijri date display, daily Quran verse, and daily Hadith." />
+  <meta name="keywords" content="Hijri widget, Islamic date widget, Quran verse widget, Hadith widget, embed Hijri date" />
+  <link rel="canonical" href="https://hijritoday.org/widget" />
+
+  <meta property="og:title" content="Widgets — HijriToday" />
+  <meta property="og:description" content="Free embeddable widgets for your website: Hijri date display, daily Quran verse, and daily Hadith." />
+  <meta property="og:url" content="https://hijritoday.org/widget" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HijriToday" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://hijritoday.org/og-image.png" />
+  <meta name="twitter:image" content="https://hijritoday.org/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Widgets — HijriToday" />
+  <meta name="twitter:description" content="Free embeddable widgets for your website: Hijri date display, daily Quran verse, and daily Hadith." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "HijriToday Widgets",
+    "url": "https://hijritoday.org/widget",
+    "description": "Free embeddable widgets for your website: Hijri date display, daily Quran verse, and daily Hadith."
+  }
+  </script>
+
+  <style>
+    .widget-section { padding: 3rem 1.5rem 5rem; max-width: 80rem; margin: 0 auto; }
+    .widget-grid { display: grid; gap: 2rem; grid-template-columns: 1fr; align-items: start; }
+    @media (min-width: 1024px) { .widget-grid { grid-template-columns: 1fr 1fr 1fr; } }
+    .widget-card {
+      border: 1px solid #e2e8f0; border-radius: 1rem; background: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+    .dark .widget-card { background: #0f172a; border-color: #1e293b; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+    .widget-card-header {
+      padding: 1.25rem 1.5rem; border-bottom: 1px solid #e2e8f0;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .dark .widget-card-header { border-color: #1e293b; }
+    .widget-card-header .icon-wrap {
+      width: 2.5rem; height: 2.5rem; border-radius: 0.625rem;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .widget-card-header h2 { font-size: 1.1rem; font-weight: 700; color: #0f172a; line-height: 1.3; }
+    .dark .widget-card-header h2 { color: #f1f5f9; }
+    .widget-card-header p { font-size: 0.8rem; color: #64748b; margin-top: 0.15rem; }
+    .dark .widget-card-header p { color: #94a3b8; }
+    .widget-card-body { padding: 1.5rem; }
+    .widget-config label {
+      display: block; font-size: 0.75rem; font-weight: 600; color: #475569;
+      margin-bottom: 0.35rem; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .dark .widget-config label { color: #94a3b8; }
+    .widget-config select {
+      width: 100%; padding: 0.5rem 0.65rem; border: 1.5px solid #e2e8f0;
+      border-radius: 0.5rem; font-size: 0.85rem; background: #fff; color: #0f172a;
+      margin-bottom: 0.85rem; appearance: auto;
+    }
+    .dark .widget-config select { background: #1e293b; border-color: #334155; color: #f1f5f9; }
+    .section-label {
+      font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.06em; color: #64748b; margin-bottom: 0.5rem; display: block;
+    }
+    .dark .section-label { color: #94a3b8; }
+    .preview-card {
+      border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 1.25rem;
+      background: #f8fafc; min-height: 160px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .dark .preview-card { border-color: #334155; background: #0c1222; }
+    .snippet {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem; background: #0f172a; color: #d1fae5;
+      padding: 0.85rem 0.85rem; border-radius: 0.625rem;
+      white-space: pre-wrap; word-break: break-word;
+      position: relative; line-height: 1.6;
+    }
+    .copy-btn {
+      position: absolute; top: 0.5rem; right: 0.5rem;
+      background: #10b981; color: #fff; border: none;
+      padding: 0.25rem 0.6rem; border-radius: 0.375rem;
+      font-size: 0.7rem; cursor: pointer; font-weight: 600;
+      transition: background 0.15s;
+    }
+    .copy-btn:hover { background: #059669; }
+    .api-ref {
+      margin-top: 2.5rem; padding: 1.5rem 1.75rem; border-radius: 1rem;
+      border: 1px solid #e2e8f0; background: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .dark .api-ref { background: #0f172a; border-color: #1e293b; }
+  </style>
+  <meta name="theme-color" content="#10b981" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/styles.css?v=4" />
+</head>
+<body class="min-h-screen bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+
+  <!-- Skip to Content -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] btn-primary">
+    Skip to content
+  </a>
+
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       NAVBAR
+       ═══════════════════════════════════════════════════════════════ -->
+  <nav class="sticky top-0 z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-lg border-b border-slate-200/50 dark:border-slate-800/50" role="navigation" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="/" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-islamic-500 to-islamic-700 flex items-center justify-center shadow-sm">
+            <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 3Z" />
+            </svg>
+          </div>
+          <span class="flex text-lg font-bold text-slate-900 dark:text-white">HijriToday<span class="text-islamic-600">.org</span></span>
+        </a>
+        <div class="hidden md:flex items-center gap-1">
+          <a href="/" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-islamic-600 dark:text-slate-300 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-i18n="nav.home">Home</a>
+          <a href="/calendar.html" class="px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-islamic-600 dark:hover:text-islamic-400 rounded-lg">Calendar</a>
+          <a href="/events.html" class="px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-islamic-600 dark:hover:text-islamic-400 rounded-lg">Holidays</a>
+          <a href="/figures.html" class="px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-islamic-600 dark:hover:text-islamic-400 rounded-lg">Figures</a>
+          <a href="/converter.html" class="px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-islamic-600 dark:hover:text-islamic-400 rounded-lg">Converter</a>
+          <a href="/widget.html" class="px-3 py-2 text-sm font-medium text-islamic-600 bg-islamic-50 dark:bg-islamic-900/30 rounded-lg">Widgets</a>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="/search.html" class="p-2 text-slate-500 hover:text-islamic-600 dark:text-slate-400 dark:hover:text-islamic-400 rounded-lg" aria-label="Search">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
+          </a>
+          <div class="relative" id="language-switcher">
+            <button type="button" class="p-2 text-slate-500 hover:text-islamic-600 dark:text-slate-400 dark:hover:text-islamic-400 rounded-lg" aria-label="Switch language" data-dropdown-toggle="lang-dropdown">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5a17.92 17.92 0 0 1-8.716-2.247m0 0A8.966 8.966 0 0 1 3 12c0-1.264.26-2.467.732-3.558" /></svg>
+            </button>
+            <div id="lang-dropdown" class="absolute right-0 top-full mt-2 w-44 bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 py-1.5 hidden animate-scale-in z-50">
+              <a href="/en/" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-islamic-50 dark:hover:bg-islamic-950/50" data-lang="en"><span class="font-medium">EN</span><span>English</span></a>
+              <a href="/ar/" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-islamic-50 dark:hover:bg-islamic-950/50 font-arabic" data-lang="ar"><span class="font-medium">AR</span><span>العربية</span></a>
+              <a href="/ur/" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-islamic-50 dark:hover:bg-islamic-950/50 font-urdu" data-lang="ur"><span class="font-medium">UR</span><span>اردو</span></a>
+              <a href="/ms/" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-islamic-50 dark:hover:bg-islamic-950/50" data-lang="ms"><span class="font-medium">MS</span><span>Bahasa Melayu</span></a>
+              <a href="/fr/" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-islamic-50 dark:hover:bg-islamic-950/50" data-lang="fr"><span class="font-medium">FR</span><span>Français</span></a>
+              <a href="/tr/" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-islamic-50 dark:hover:bg-islamic-950/50" data-lang="tr"><span class="font-medium">TR</span><span>Türkçe</span></a>
+            </div>
+          </div>
+          <button type="button" id="dark-mode-toggle" class="p-2 text-slate-500 hover:text-islamic-600 dark:text-slate-400 dark:hover:text-islamic-400 rounded-lg" aria-label="Toggle dark mode">
+            <svg class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /></svg>
+            <svg class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /></svg>
+          </button>
+          <button type="button" id="mobile-menu-toggle" class="md:hidden p-2 text-slate-500 hover:text-islamic-600 dark:text-slate-400 rounded-lg" aria-label="Open menu">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="mobile-menu" class="md:hidden hidden border-t border-slate-200/50 dark:border-slate-700/50 bg-white dark:bg-slate-900 animate-slide-down">
+      <div class="px-4 py-3 space-y-1">
+        <a href="/" class="block px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-islamic-600 dark:hover:text-islamic-400 rounded-lg hover:bg-islamic-50 dark:hover:bg-islamic-950/50 transition-colors" data-i18n="nav.home">Home</a>
+        <a href="/calendar.html" class="block px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-islamic-600 rounded-lg">Calendar</a>
+        <a href="/events.html" class="block px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-islamic-600 rounded-lg">Holidays</a>
+        <a href="/figures.html" class="block px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-islamic-600 rounded-lg">Figures</a>
+        <a href="/converter.html" class="block px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-islamic-600 rounded-lg">Converter</a>
+        <a href="/widget.html" class="block px-3 py-2.5 text-sm font-medium text-islamic-600 bg-islamic-50 dark:bg-islamic-900/30 rounded-lg">Widgets</a>
+        <a href="/search.html" class="block px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-islamic-600 rounded-lg">Search</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       MAIN CONTENT
+       ═══════════════════════════════════════════════════════════════ -->
+  <main id="main-content">
+
+    <!-- Page Header -->
+    <section class="hero-gradient islamic-pattern relative overflow-hidden">
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="max-w-2xl">
+          <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-3">Widgets</h1>
+          <p class="text-lg text-slate-600 dark:text-slate-300">Embeddable Hijri date, daily Quran verse, and daily Hadith widgets for any website.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="widget-section">
+    <div class="widget-grid">
+
+      <!-- ── Daily Verse Widget ── -->
+      <div class="widget-card">
+        <div class="widget-card-header">
+          <div class="icon-wrap bg-gradient-to-br from-gold-400 to-gold-600">
+            <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" /></svg>
+          </div>
+          <div>
+            <h2>Daily Verse Widget</h2>
+            <p>A new Quran verse every day, with translation</p>
+          </div>
+        </div>
+        <div class="widget-card-body">
+          <span class="section-label">Live Preview</span>
+          <div class="preview-card" style="margin-bottom:1.25rem;">
+            <div id="verse-preview" style="width:100%;max-width:360px;text-align:center;">
+              <em class="text-slate-400">Loading…</em>
+            </div>
+          </div>
+          <span class="section-label">Embed Code</span>
+          <div class="snippet" id="verse-snippet" style="margin-bottom:1rem;">
+            <button type="button" class="copy-btn" id="copy-verse-snippet">Copy</button>
+            <span id="verse-snippet-text"></span>
+          </div>
+          <span class="section-label">API Endpoint</span>
+          <div class="snippet"><span id="verse-api-url"></span></div>
+        </div>
+      </div>
+
+      <!-- ── Hijri Date Widget ── -->
+      <div class="widget-card">
+        <div class="widget-card-header">
+          <div class="icon-wrap bg-gradient-to-br from-islamic-400 to-islamic-600">
+            <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
+          </div>
+          <div>
+            <h2>Hijri Date Widget</h2>
+            <p>Today's Hijri and Gregorian date on any website</p>
+          </div>
+        </div>
+        <div class="widget-card-body">
+          <div class="widget-config" style="margin-bottom:1.25rem;">
+            <label for="w-lang">Language</label>
+            <select id="w-lang">
+              <option value="en">English</option>
+              <option value="ar">العربية (RTL)</option>
+              <option value="ur">اردو (RTL)</option>
+            </select>
+            <label for="w-offset">Date offset (days)</label>
+            <select id="w-offset">
+              <option value="-2">-2</option>
+              <option value="-1">-1</option>
+              <option value="0" selected>0 (today)</option>
+              <option value="1">+1</option>
+              <option value="2">+2</option>
+            </select>
+            <p class="text-xs text-slate-500 dark:text-slate-400 -mt-2 mb-3">Accounts for regional moon-sighting differences (±2 days).</p>
+            <label for="w-theme">Theme</label>
+            <select id="w-theme">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </div>
+          <span class="section-label">Live Preview</span>
+          <div class="preview-card" style="margin-bottom:1.25rem;">
+            <div id="widget-preview" data-hijritoday-widget data-lang="en" data-offset="0" data-theme="light">
+              <em class="text-slate-400">Loading…</em>
+            </div>
+          </div>
+          <span class="section-label">Embed Code</span>
+          <div class="snippet" id="snippet" style="margin-bottom:1rem;">
+            <button type="button" class="copy-btn" id="copy-snippet">Copy</button>
+            <span id="snippet-text"></span>
+          </div>
+          <span class="section-label">API Endpoint</span>
+          <div class="snippet"><span id="api-url"></span></div>
+        </div>
+      </div>
+
+      <!-- ── Daily Hadith Widget ── -->
+      <div class="widget-card">
+        <div class="widget-card-header">
+          <div class="icon-wrap bg-gradient-to-br from-emerald-400 to-emerald-600">
+            <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" /></svg>
+          </div>
+          <div>
+            <h2>Daily Hadith Widget</h2>
+            <p>A new Hadith every day, with narrator and source</p>
+          </div>
+        </div>
+        <div class="widget-card-body">
+          <span class="section-label">Live Preview</span>
+          <div class="preview-card" style="margin-bottom:1.25rem;">
+            <div id="hadith-preview" style="width:100%;max-width:360px;text-align:center;">
+              <em class="text-slate-400">Loading…</em>
+            </div>
+          </div>
+          <span class="section-label">Embed Code</span>
+          <div class="snippet" id="hadith-snippet" style="margin-bottom:1rem;">
+            <button type="button" class="copy-btn" id="copy-hadith-snippet">Copy</button>
+            <span id="hadith-snippet-text"></span>
+          </div>
+          <span class="section-label">API Endpoint</span>
+          <div class="snippet"><span id="hadith-api-url"></span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── API Reference ── -->
+    <div class="api-ref">
+      <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-2">API Reference</h2>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">
+        All widget endpoints accept the following query parameters:
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-left text-xs text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <th class="py-2 pr-4 font-semibold uppercase tracking-wide">Endpoint</th>
+              <th class="py-2 pr-4 font-semibold uppercase tracking-wide">Parameter</th>
+              <th class="py-2 pr-4 font-semibold uppercase tracking-wide">Values</th>
+              <th class="py-2 font-semibold uppercase tracking-wide">Description</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+            <tr>
+              <td class="py-2.5 pr-4 font-mono text-xs" rowspan="4"><code>/api/widget/today</code></td>
+              <td class="py-2.5 pr-4 font-mono text-xs">lang</td>
+              <td class="py-2.5 pr-4 text-xs">en · ar · ur</td>
+              <td class="py-2.5 text-xs">Interface language &amp; RTL direction.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-mono text-xs">offset</td>
+              <td class="py-2.5 pr-4 text-xs">-2 … +2</td>
+              <td class="py-2.5 text-xs">Shift the base date by this many days.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-mono text-xs">theme</td>
+              <td class="py-2.5 pr-4 text-xs">light · dark · auto</td>
+              <td class="py-2.5 text-xs">Colour scheme.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-mono text-xs">format</td>
+              <td class="py-2.5 pr-4 text-xs">json · html</td>
+              <td class="py-2.5 text-xs">Response format (default <code class="text-xs bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">json</code>).</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-mono text-xs" rowspan="2"><code>/api/daily-verse</code></td>
+              <td class="py-2.5 pr-4 font-mono text-xs">lang</td>
+              <td class="py-2.5 pr-4 text-xs">en · ar · ur · ms · fr · tr</td>
+              <td class="py-2.5 text-xs">Translation language.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-mono text-xs">format</td>
+              <td class="py-2.5 pr-4 text-xs">json · html</td>
+              <td class="py-2.5 text-xs">Response format (default <code class="text-xs bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">json</code>).</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-mono text-xs" rowspan="2"><code>/api/daily-hadith</code></td>
+              <td class="py-2.5 pr-4 font-mono text-xs">lang</td>
+              <td class="py-2.5 pr-4 text-xs">en · ar</td>
+              <td class="py-2.5 text-xs">Interface language &amp; RTL direction.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-mono text-xs">format</td>
+              <td class="py-2.5 pr-4 text-xs">json · html</td>
+              <td class="py-2.5 text-xs">Response format (default <code class="text-xs bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">json</code>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-xs text-slate-500 dark:text-slate-400">
+        Served from a global edge network with 5-minute caching. CORS enabled (<code class="bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">Access-Control-Allow-Origin: *</code>).
+      </p>
+    </div>
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════════════════════ -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950" role="contentinfo">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <p class="text-sm text-center text-slate-500 dark:text-slate-400 mb-4">
+        <span data-i18n="footer.feedback">Feedback & Suggestions</span>:
+        <a href="mailto:contact@hijritoday.org" class="text-islamic-600 dark:text-islamic-400 hover:underline">contact@hijritoday.org</a>
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-3 text-center">
+        <p class="text-xs text-slate-400 dark:text-slate-500">&copy; 2026 HijriToday</p>
+        <p class="hidden sm:inline text-xs text-slate-300 dark:text-slate-600">&middot;</p>
+        <a href="/about.html" class="text-xs text-islamic-600 dark:text-islamic-400 hover:underline">About Us</a>
+        <p class="hidden sm:inline text-xs text-slate-300 dark:text-slate-600">&middot;</p>
+        <a href="/terms.html" class="text-xs text-islamic-600 dark:text-islamic-400 hover:underline">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/assets/js/app.js?v=4" defer></script>
+</body>
+</html>
+
+
+
+  <script src="/api/widget/embed.js" defer></script>
+  <script>
+    (function () {
+      // ── Hijri Date Widget logic ──
+      var lang = document.getElementById('w-lang');
+      var offset = document.getElementById('w-offset');
+      var theme = document.getElementById('w-theme');
+      var preview = document.getElementById('widget-preview');
+      var snippet = document.getElementById('snippet-text');
+      var apiUrl = document.getElementById('api-url');
+      var copyBtn = document.getElementById('copy-snippet');
+
+      function updateHijriWidget() {
+        preview.setAttribute('data-lang', lang.value);
+        preview.setAttribute('data-offset', offset.value);
+        preview.setAttribute('data-theme', theme.value);
+        preview.innerHTML = '<em style="color:#94a3b8">Loading…</em>';
+
+        var u = '/api/widget/today?format=html&lang=' + lang.value
+          + '&offset=' + offset.value + '&theme=' + theme.value;
+        fetch(u).then(function (r) { return r.text(); }).then(function (html) {
+          preview.innerHTML = html;
+        });
+
+        var embed = '<!-- HijriToday widget -->\n'
+          + '<div data-hijritoday-widget\n'
+          + '     data-lang="' + lang.value + '"\n'
+          + '     data-offset="' + offset.value + '"\n'
+          + '     data-theme="' + theme.value + '"></div>\n'
+          + '<script src="https://hijritoday.org/api/widget/embed.js" async><\/script>';
+        snippet.textContent = embed;
+        apiUrl.textContent = location.origin
+          + '/api/widget/today?lang=' + lang.value
+          + '&offset=' + offset.value + '&theme=' + theme.value;
+      }
+
+      lang.addEventListener('change', updateHijriWidget);
+      offset.addEventListener('change', updateHijriWidget);
+      theme.addEventListener('change', updateHijriWidget);
+      copyBtn.addEventListener('click', function () {
+        navigator.clipboard.writeText(snippet.textContent).then(function () {
+          copyBtn.textContent = 'Copied!';
+          setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1500);
+        });
+      });
+      updateHijriWidget();
+
+      // ── Daily Verse Widget logic ──
+      var versePreview = document.getElementById('verse-preview');
+      var verseSnippetText = document.getElementById('verse-snippet-text');
+      var verseApiUrl = document.getElementById('verse-api-url');
+      var copyVerseBtn = document.getElementById('copy-verse-snippet');
+
+      function updateVerseWidget() {
+        fetch('/api/daily-verse?format=html').then(function (r) { return r.text(); }).then(function (html) {
+          versePreview.innerHTML = html;
+        });
+        var embed = '<!-- HijriToday daily verse widget -->\n'
+          + '<div id="hijritoday-verse-widget"></div>\n'
+          + '<script src="https://hijritoday.org/api/widget/verse-embed.js" async><\/script>';
+        verseSnippetText.textContent = embed;
+        verseApiUrl.textContent = location.origin + '/api/daily-verse';
+      }
+
+      copyVerseBtn.addEventListener('click', function () {
+        navigator.clipboard.writeText(verseSnippetText.textContent).then(function () {
+          copyVerseBtn.textContent = 'Copied!';
+          setTimeout(function () { copyVerseBtn.textContent = 'Copy'; }, 1500);
+        });
+      });
+      updateVerseWidget();
+
+      // ── Daily Hadith Widget logic ──
+      var hadithPreview = document.getElementById('hadith-preview');
+      var hadithSnippetText = document.getElementById('hadith-snippet-text');
+      var hadithApiUrl = document.getElementById('hadith-api-url');
+      var copyHadithBtn = document.getElementById('copy-hadith-snippet');
+
+      function updateHadithWidget() {
+        fetch('/api/daily-hadith?format=html').then(function (r) { return r.text(); }).then(function (html) {
+          hadithPreview.innerHTML = html;
+        });
+        var embed = '<!-- HijriToday daily hadith widget -->\n'
+          + '<div id="hijritoday-hadith-widget"></div>\n'
+          + '<script src="https://hijritoday.org/api/widget/hadith-embed.js" async><\/script>';
+        hadithSnippetText.textContent = embed;
+        hadithApiUrl.textContent = location.origin + '/api/daily-hadith';
+      }
+
+      copyHadithBtn.addEventListener('click', function () {
+        navigator.clipboard.writeText(hadithSnippetText.textContent).then(function () {
+          copyHadithBtn.textContent = 'Copied!';
+          setTimeout(function () { copyHadithBtn.textContent = 'Copy'; }, 1500);
+        });
+      });
+      updateHadithWidget();
+    })();
+  </script>

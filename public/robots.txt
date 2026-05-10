@@ -1,0 +1,17 @@
+# HijriToday — robots.txt
+# https://hijritoday.org
+
+User-agent: *
+Allow: /
+
+# Block internal API endpoints from indexing
+Disallow: /api/
+
+# Block search result pages (prevent thin content indexing)
+Disallow: /search?
+
+# Sitemap location
+Sitemap: https://hijritoday.org/sitemap.xml
+
+# Crawl-delay for polite crawlers
+Crawl-delay: 1
