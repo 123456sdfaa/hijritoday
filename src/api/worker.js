@@ -848,6 +848,43 @@ async function handleGeneratePdf(url, clientIP) {
 }
 
 // ──────────────────────────────────────────────────────────────────────────────
+
+/** GET /share?lang=en|ar */
+function handleSharePage(url) {
+  const lang = ['en', 'ar'].includes(url.searchParams.get('lang')) ? url.searchParams.get('lang') : 'en';
+  const baseUrl = 'https://hijritoday.org';
+  const ogImageUrl = `${baseUrl}/api/og/daily.png?lang=${lang}`;
+  const html = `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+<meta charset="UTF-8" />
+<meta property="og:title" content="HijriToday — Islamic Hijri Calendar" />
+<meta property="og:description" content="${lang === 'ar' ? 'عرض تاريخ الهجري اليوم، آية اليوم، والحديث اليومي.' : 'View today\'s Hijri date, daily verse, and hadith.'}" />
+<meta property="og:image" content="${ogImageUrl}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="610" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="${baseUrl}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@HijriToday" />
+<meta name="twitter:title" content="HijriToday" />
+<meta name="twitter:description" content="${lang === 'ar' ? 'تاريخ الهجري اليوم، آية اليوم، والحديث اليومي من hijritoday.org' : 'Today\'s Hijri date, daily verse, and hadith from hijritoday.org'}" />
+<meta name="twitter:image" content="${ogImageUrl}" />
+<title>HijriToday — Share</title>
+</head>
+<body><script>location.href="${baseUrl}";</script><noscript><a href="${baseUrl}" style="display:block;text-align:center;margin-top:20vh;color:#064e3b;font:24px sans-serif">${lang === 'ar' ? 'انقر هنا للذهاب إلى التقويم الهجري' : 'Click here to go to HijriToday'}</a></noscript></body>
+</html>`;
+  return new Response(html, {
+    status: 200,
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'public, max-age=86400',
+    },
+  });
+}
+
+// ──────────────────────────────────────────────────────────────────────────────
 // Router
 // ──────────────────────────────────────────────────────────────────────────────
 async function handleRequest(request, env) {
@@ -877,7 +914,7 @@ async function handleRequest(request, env) {
       if (path === '/api/download-pdf')     return handleDownloadPdf(url, request);
       if (path === '/api/generate-pdf')     return handleGeneratePdf(url, clientIP);
       if (path === '/api/health')           return jsonResponse({ ok: true, version: '2.1.0' });
-    }
+          }
     if (path.startsWith('/api/')) {
       return errorResponse('NOT_FOUND', 'API route not found', 404);
     }

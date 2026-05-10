@@ -4,3 +4,6 @@ node_modules/
 .opencode/
 umm al-qura.md
 work/
+generated/
+bug.md
+*.wasm

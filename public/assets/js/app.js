@@ -3955,7 +3955,7 @@ var TRANSLATIONS = {
     'nav.home': 'Home', 'nav.calendar': 'Calendar', 'nav.holidays': 'Holidays',
     'nav.history': 'History', 'nav.figures': 'Figures', 'nav.converter': 'Date Converter',
     'nav.search': 'Search', 'nav.language': 'Language', 'nav.widget': 'Widget',
-    'home.download_pdf': 'Download Hijri PDF',
+    'home.download_pdf': 'Download Hijri PDF', 'home.share': 'Share',
     'home.daily_hadith': 'Daily Hadith',
     'calendar.today': 'Today', 'calendar.hijri_date': 'Hijri Date',
     'calendar.gregorian_date': 'Gregorian Date', 'calendar.month': 'Month',
@@ -4183,7 +4183,7 @@ var TRANSLATIONS = {
     'nav.figures': '\u0634\u062E\u0635\u06CC\u0627\u062A',
     'nav.converter': '\u062A\u0627\u0631\u06CC\u062E \u062A\u0628\u062F\u06CC\u0644 \u06A9\u0631\u0646\u06D2 \u0648\u0627\u0644\u0627',
     'nav.search': '\u062A\u0644\u0627\u0634', 'nav.language': '\u0632\u0628\u0627\u0646', 'nav.widget': '\u0648\u0650\u062C\u0679',
-    'home.download_pdf': '\u06C1\u062C\u0631\u06CC PDF \u0688\u0627\u0624\u0646 \u0644\u0648\u0688 \u06A9\u0631\u06CC\u06BA',
+    'home.download_pdf': '\u06C1\u062C\u0631\u06CC PDF \u0688\u0627\u0624\u0646 \u0644\u0648\u0688 \u06A9\u0631\u06CC\u06BA', 'home.share': '\u0634\u06CC\u0626\u0631 \u06A9\u0631\u06CC\u06BA',
     'home.daily_hadith': '\u0622\u062C \u06A9\u06CC \u062D\u062F\u06CC\u062B',
     'calendar.today': '\u0622\u062C', 'calendar.hijri_date': '\u06C1\u062C\u0631\u06CC \u062A\u0627\u0631\u06CC\u062E',
     'calendar.gregorian_date': '\u0639\u06CC\u0633\u0648\u06CC \u062A\u0627\u0631\u06CC\u062E',
@@ -4281,7 +4281,7 @@ var TRANSLATIONS = {
     'nav.search': 'Carian',
     'nav.language': 'Bahasa',
     'nav.widget': 'Widget',
-    'home.download_pdf': 'Muat Turun PDF Hijri',
+    'home.download_pdf': 'Muat Turun PDF Hijri', 'home.share': 'Kongsi',
     'calendar.today': 'Hari Ini',
     'calendar.hijri_date': 'Tarikh Hijri',
     'calendar.gregorian_date': 'Tarikh Gregorian',
@@ -4422,7 +4422,7 @@ var TRANSLATIONS = {
     'nav.search': 'Recherche',
     'nav.language': 'Langue',
     'nav.widget': 'Widget',
-    'home.download_pdf': 'Télécharger le PDF Hijri',
+    'home.download_pdf': 'Télécharger le PDF Hijri', 'home.share': 'Partager',
     'calendar.today': "Aujourd'hui",
     'calendar.hijri_date': 'Date Hijri',
     'calendar.gregorian_date': 'Date Grégorienne',
@@ -4563,7 +4563,7 @@ var TRANSLATIONS = {
     'nav.search': 'Arama',
     'nav.language': 'Dil',
     'nav.widget': 'Widget',
-    'home.download_pdf': 'Hicri PDF İndir',
+    'home.download_pdf': 'Hicri PDF İndir', 'home.share': 'Paylaş',
     'calendar.today': 'Bugün',
     'calendar.hijri_date': 'Hicri Tarih',
     'calendar.gregorian_date': 'Miladi Tarih',
@@ -5361,8 +5361,8 @@ var Homepage = {
     if (typeof initHijriAdjustUI === 'function') initHijriAdjustUI();
     this._renderTodayFigures();
     this._renderDailyQuote();
-    this._renderDailyHadith();
-  },
+      this._renderDailyHadith();
+    },
 
   _fetchToday: function (gy, gm, gd, lang, gregorianEl, hijriEl) {
     var self = this;

@@ -1,0 +1,25 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# HijriToday — OG Image Worker (separate deploy)
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# This worker handles /api/og/daily.png — generates dynamic OG images
+# for social media sharing using satori + Cloudflare Images.
+#
+# Deploy separately from the main API worker:
+#   wrangler deploy -c wrangler.og.toml
+# ─────────────────────────────────────────────────────────────────────────────
+
+name = "hijritoday-og"
+main = "src/og-worker.js"
+compatibility_date = "2025-04-01"
+compatibility_flags = ["nodejs_compat"]
+routes = ["hijritoday.org/api/og/*", "www.hijritoday.org/api/og/*"]
+
+# ── Observability ───────────────────────────────────────────────────────────
+[observability]
+enabled = true
+
+# ── R2 Bucket ──────────────────────────────────────────────────────────────
+[[r2_buckets]]
+bucket_name = "hijri"
+binding = "HIJRI_BUCKET"
